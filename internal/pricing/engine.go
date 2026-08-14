@@ -86,6 +86,9 @@ func (e *Engine) CalculatePrice(query PriceQuery) (*models.PriceCalculationResul
 			maxPrice = binding.MaxPrice
 		}
 
+		if binding.Rule == nil {
+			continue
+		}
 		rule := binding.Rule
 		if !rule.IsActive {
 			continue
